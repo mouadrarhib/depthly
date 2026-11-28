@@ -24,7 +24,7 @@ Depthly pairs a Pomodoro/stopwatch timer with project- and task-level time track
 <br>
 
 <div align="center">
-<img src="screenshots/dashboard.png" width="850" alt="Depthly dashboard"/>
+<img src="screenshots/dark/dashboard.png" width="850" alt="Depthly dashboard"/>
 </div>
 
 <br>
@@ -51,27 +51,27 @@ Depthly pairs a Pomodoro/stopwatch timer with project- and task-level time track
 <table>
 <tr>
 <td width="50%">
-<img src="screenshots/landing_page_hero.png" width="100%" alt="Landing page"/>
+<img src="screenshots/landing/header.png" width="100%" alt="Landing page"/>
 <p align="center"><sub><b>Landing page</b> — public marketing site at <code>/</code></sub></p>
 </td>
 <td width="50%">
-<img src="screenshots/timer.png" width="100%" alt="Focus timer"/>
+<img src="screenshots/dark/timer.png" width="100%" alt="Focus timer"/>
 <p align="center"><sub><b>Focus timer</b> — Pomodoro, custom, or free stopwatch</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
-<img src="screenshots/projects.png" width="100%" alt="Projects"/>
+<img src="screenshots/dark/projects.png" width="100%" alt="Projects"/>
 <p align="center"><sub><b>Projects</b> — color-coded, per-project totals</sub></p>
 </td>
 <td width="50%">
-<img src="screenshots/analytics_overview.png" width="100%" alt="Analytics overview"/>
+<img src="screenshots/dark/overview_analytics.png" width="100%" alt="Analytics overview"/>
 <p align="center"><sub><b>Analytics</b> — streaks, sessions, focus time by project</sub></p>
 </td>
 </tr>
 <tr>
 <td colspan="2">
-<img src="screenshots/analytics_yearly_2.png" width="100%" alt="Yearly analytics heatmap"/>
+<img src="screenshots/dark/yearly_analytics.png" width="100%" alt="Yearly analytics heatmap"/>
 <p align="center"><sub><b>Yearly heatmap</b> — a GitHub-contributions-style view of every focused day</sub></p>
 </td>
 </tr>
@@ -88,17 +88,17 @@ Depthly pairs a Pomodoro/stopwatch timer with project- and task-level time track
 <p align="center"><sub>Leaderboard</sub></p>
 </td>
 <td width="50%">
-<img src="screenshots/tasks list.png" width="100%" alt="Tasks list"/>
+<img src="screenshots/dark/tasks_list.png" width="100%" alt="Task list"/>
 <p align="center"><sub>Task list</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
-<img src="screenshots/sessions.png" width="100%" alt="Sessions log"/>
+<img src="screenshots/dark/session.png" width="100%" alt="Sessions log"/>
 <p align="center"><sub>Sessions log</sub></p>
 </td>
 <td width="50%">
-<img src="screenshots/landing_page_pricing.png" width="100%" alt="Pricing"/>
+<img src="screenshots/landing/billing_P1.png" width="100%" alt="Pricing"/>
 <p align="center"><sub>Pricing</sub></p>
 </td>
 </tr>
@@ -114,7 +114,7 @@ Depthly pairs a Pomodoro/stopwatch timer with project- and task-level time track
 </tr>
 </table>
 
-The full set lives in [`/screenshots`](screenshots).
+See the full [dark screenshot gallery](screenshots/dark) or browse [all screenshots](screenshots).
 
 </details>
 
