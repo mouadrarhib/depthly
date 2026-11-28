@@ -176,14 +176,13 @@ Prices shown by the landing page, in USD:
 
 | Plan | Price | Main allowances |
 |---|---|---|
-| Free | $0 forever | Up to 3 active projects; 50 focus sessions per month; 7-day analytics; Share Progress; join private groups; create 1 active group with up to 15 members |
+| Free | $0 forever | Up to 3 active projects; unlimited focus sessions; 7-day analytics; Share Progress; join private groups; create 1 active group with up to 15 members |
 | Pro Monthly | $5/month | Unlimited projects and sessions; full analytics history; CSV export; create up to 10 active private groups with up to 100 members each |
 | Pro Yearly | $39/year | Same Pro features; equivalent to $3.25/month, billed yearly; 35% less than twelve $5 monthly payments |
 | Lifetime | $79 once | Everything in Pro; the same group allowances; future updates and founding-member badge as advertised on the landing page |
 
 - Group capacities include the creator. Group creation limits refer to active groups.
 - Free members can join private groups without upgrading, subject to the group's capacity and membership rules.
-- Free monthly session limits count focus sessions; breaks do not consume that allowance.
 - The free plan is presented as requiring no credit card.
 - These are product prices, not a guarantee of the exact checkout total in every location. Checkout is the authority for the actual order total.
 - Lifetime maps to the internal `founding` entitlement; this is a one-time plan, not a recurring subscription.

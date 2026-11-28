@@ -2,7 +2,6 @@ type SupabaseErrorLike = { message: string }
 
 const FRIENDLY_RPC_ERRORS: Record<string, string> = {
   PROJECT_LIMIT_REACHED: 'Free accounts can have up to 3 active projects.',
-  SESSION_LIMIT_REACHED: 'You have reached the Free plan limit of 50 focus sessions this month.',
   PLAN_REQUIRED: 'This feature requires a Pro plan.',
   PROFILE_FIELD_NOT_ALLOWED: 'That profile field cannot be changed from the app.',
   PROFILE_SLUG_TAKEN: 'That profile URL is already taken.',

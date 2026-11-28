@@ -1,7 +1,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(27);
 
 -- Isolated Auth fixtures exercise the real handle_new_user() bootstrap and
 -- keep profile foreign keys valid during RPC updates. The transaction rolls
@@ -98,15 +98,7 @@ select throws_ok(
   'P0001', 'PROJECT_LIMIT_REACHED',
   'restore cannot exceed the project cap'
 );
-select throws_ok(
-  $$select (public.start_timer_run('focus', 'pomodoro', 1500, 'UTC', null, null, null, null)).id$$,
-  'P0001', 'SESSION_LIMIT_REACHED',
-  '51st monthly Free focus session is rejected'
-);
-select lives_ok(
-  $$select (public.start_timer_run('break', 'pomodoro', 300, 'UTC', null, null, null, null)).id$$,
-  'break timer remains available at the focus cap'
-);
+
 select is(
   (select count(*)::integer from public.get_analytics_daily_summaries(current_date - 30, current_date, 'UTC')),
   1,
@@ -143,6 +135,33 @@ select throws_ok(
   $$select count(*) from public.get_sessions_page(0, 20, null, null, 'UTC', current_date, current_date - 1, null, null, null)$$,
   'P0001', 'DATE_RANGE_INVALID',
   'invalid date ranges are rejected'
+);
+
+select lives_ok(
+  $$select (public.start_timer_run('focus', 'pomodoro', 1500, 'UTC')).id$$,
+  'Free user can start their 51st monthly focus session'
+);
+reset role;
+-- Simulate one minute of server-measured elapsed time without sleeping.
+update public.active_timer_runs
+set segment_started_at = now() - interval '1 minute'
+where user_id = auth.uid() and type = 'focus';
+set local role authenticated;
+select lives_ok(
+  $$select (public.finish_timer_run(
+    (select id from public.active_timer_runs where user_id = auth.uid()),
+    null, null, null, null
+  )).id$$,
+  'Free user can save their 51st monthly focus session'
+);
+select is(
+  (select count(*) from public.sessions where user_id = auth.uid() and type = 'focus'),
+  51::bigint,
+  'the 51st focus session is persisted'
+);
+select lives_ok(
+  $$select (public.start_timer_run('break', 'pomodoro', 300, 'UTC')).id$$,
+  'break timer remains available after saving the 51st focus session'
 );
 
 reset role;

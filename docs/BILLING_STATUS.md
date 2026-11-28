@@ -66,8 +66,8 @@ Note: the Lifetime variant (`1909499`) shows `"status": "pending"` via the Lemon
 - `subscriptions` table: full subscription lifecycle audit trail (`stripe_subscription_id`, `stripe_customer_id`, `plan`, `plan_interval`, `status`, `current_period_start/end`, `cancel_at_period_end`, `canceled_at`, `amount_cents`, `currency`). RLS policy is read-of-own only; all writes come from the `lemonsqueezy-webhook` Edge Function using the service role key.
 
 **Frontend hooks/components — already exist:**
-- `src/hooks/usePlan.ts` — reads `profiles.plan`, exposes `isPro`, `checkLimit(type)`, and `FREE_LIMITS` (maxProjects: 3, maxSessionsPerMonth: 50, analyticsWindowDays: 7, csvExport: false, leaderboard: false).
-- `src/hooks/usePlanLimits.ts` — thin wrapper hooks built on top of `usePlan.ts`: `useProjectLimit`, `useSessionMonthLimit`, `useAnalyticsWindow`, `useCanExportCSV`, `useCanAppearOnLeaderboard`. Each calls `usePlan()` internally instead of duplicating the plan fetch (fixed 2026-07-10).
+- `src/hooks/usePlan.ts` — reads `profiles.plan`, exposes `isPro`, `checkLimit(type)`, and `FREE_LIMITS` (including maxProjects: 3, analyticsWindowDays: 7, csvExport: false, leaderboard: false).
+- `src/hooks/usePlanLimits.ts` — thin wrapper hooks built on top of `usePlan.ts`, including `useProjectLimit`, `useAnalyticsWindow`, `useCanExportCSV`, and `useCanAppearOnLeaderboard`.
 - `src/components/billing/UpgradeModal.tsx` — pricing UI for all three tiers (Monthly $5, Yearly $39 "Best Value", Lifetime $79 "Founding member"). `handleChoose(planType)` now calls the `create-checkout` Edge Function via `supabase.functions.invoke` and redirects (`window.location.href`) to the returned Lemon Squeezy checkout URL. Shows an inline error banner if the call fails, with per-button loading state. The error banner now surfaces the actual message from `create-checkout`'s response body (added 2026-07-11, via a `FunctionsHttpError` → `error.context.json()` helper) instead of a hardcoded "Could not start checkout" string — supabase-js doesn't put the response body on `error.message` by default, so this had to be read explicitly.
 - `src/pages/BillingPage.tsx` — shows current plan card (Free / Pro / Founding), reads the `subscriptions` table for a **billing history table** (added 2026-07-14 — plan/interval, period, amount, status per row) and for the current Pro billing date/interval. **"Manage subscription" is no longer a disabled stub** (added 2026-07-14): Pro users get a "Cancel subscription" button (confirmation dialog → `useCancelSubscription` → `cancel-subscription` Edge Function), and a cancelled-but-in-grace-period subscription shows a notice with the access-until date instead of the button. "Upgrade to Pro" still opens `UpgradeModal`. Detects `?checkout=success` in the URL (added 2026-07-11) and shows a temporary "Payment received — updating your plan…" banner for 6 seconds while the webhook catches up, then strips the query param. Still doesn't show real post-sync confirmation (e.g. polling until `profiles.plan` actually flips), and there's still no Lemon Squeezy customer-portal link (see "What Is Not Built Yet"). Also fixed 2026-07-14: `usePlan()` now exposes `isLoading` from its underlying query, and `BillingPage` shows a spinner instead of the plan card until it resolves — previously the query's `data: plan = 'free'` fallback meant the page always flashed the Free-plan view first, even for Pro/Founding users, until the real plan loaded.
 
@@ -108,7 +108,7 @@ Real OAuth authentication and live payments were not exercised for this change.
 As of migrations 021–022, these are also authoritative in Supabase:
 
 - `create_project`/`set_project_archived`: three active projects.
-- `start_timer_run`: 50 completed focus sessions per trusted local month.
+- `start_timer_run`: no monthly focus-session cap after migration `031_unlimited_focus_sessions.sql`.
 - Analytics RPCs: current local day plus the previous six days.
 - `export_my_sessions`: Pro/Founding only.
 - Global leaderboard/public discovery: public Pro/Founding profiles plus seed
@@ -117,9 +117,8 @@ As of migrations 021–022, these are also authoritative in Supabase:
 The React checks and upgrade modals remain for immediate feedback, but cannot
 be used to bypass the database rules.
 
-All five limits are now gated in the UI, each showing `UpgradeModal` with the matching `trigger` when the limit is hit:
+The remaining Free plan limits are reflected in the UI:
 - **Projects** (`ProjectsPage.tsx`) — blocks creating a 4th project via `useProjectLimit`.
-- **Sessions** (`TimerPage.tsx`, `TimerWidget.tsx`) — pauses the timer and blocks saving past 50 sessions/month via `useSessionMonthLimit`.
 - **Analytics** (`DailyView.tsx`, `WeeklyView.tsx`, `MonthlyView.tsx`, `YearlyView.tsx`) — all four period views now blur data older than 7 days via `useAnalyticsWindow` (Daily view was missing this until 2026-07-10; it's aligned with the other three now).
 - **CSV export** (`ExportPanel.tsx`) — blocks the export action with a locked banner (uses `usePlan().isPro` directly rather than `useCanExportCSV`, functionally equivalent).
 - **Leaderboard** (`ProfileSection.tsx`) — the "Public profile" toggle (which controls leaderboard appearance) is gated via `useCanAppearOnLeaderboard`; viewing the leaderboard itself remains ungated by design (any signed-in user can view `is_public` profiles).

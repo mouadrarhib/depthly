@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react'
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { useSessionMonthLimit } from '@/hooks/usePlanLimits'
 import { timerKeys } from '@/lib/queryKeys'
 import {
   cancelTimerRun,
@@ -15,7 +14,6 @@ import { MIN_SESSION_SECONDS, showSaveToast, useTimerStore } from '@/store/timer
 
 export function useSaveSession() {
   const qc = useQueryClient()
-  const { isAtLimit } = useSessionMonthLimit()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const refreshAfterFinish = useCallback(() => {
     for (const key of [
@@ -36,8 +34,6 @@ export function useSaveSession() {
     mutationFn: async (kind: 'start' | 'pause' | 'resume' | 'finish' | 'cancel') => {
       const state = useTimerStore.getState()
       if (kind === 'start') {
-        if (state.sessionType === 'focus' && isAtLimit)
-          throw new Error('Monthly session limit reached')
         return startTimerRun({
           type: state.sessionType,
           timer_mode: state.mode === 'free' ? 'free' : 'pomodoro',
@@ -147,7 +143,6 @@ export function useSaveSession() {
     saveAndStop,
     skipBreak,
     isSaving: action.isPending,
-    isSessionLimitReached: isAtLimit,
     errorMessage,
   }
 }

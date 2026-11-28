@@ -47,7 +47,7 @@ to start alone and invite others only when useful.
 
 ## Pricing claims
 
-- Free: trusted timer, three projects, 50 sessions per month, seven-day
+- Free: trusted timer, three active projects, unlimited focus sessions, seven-day
   Analytics, Share Progress within that window, unlimited group joining, and
   one active private group with up to 15 members including its creator.
 - Pro: unlimited core usage, full Analytics history and CSV export, optional

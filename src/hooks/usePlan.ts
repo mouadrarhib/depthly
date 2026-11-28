@@ -8,7 +8,6 @@ type PlanType = Database['public']['Enums']['plan_type']
 
 export const FREE_LIMITS = {
   maxProjects:          3,
-  maxSessionsPerMonth:  50,
   analyticsWindowDays:  7,
   csvExport:            false,
   leaderboard:          false,

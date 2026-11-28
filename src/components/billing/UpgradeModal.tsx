@@ -15,7 +15,6 @@ import { supabase } from '@/lib/supabase/client'
 
 type Trigger =
   | 'projects'
-  | 'sessions'
   | 'analytics'
   | 'export'
   | 'leaderboard'
@@ -31,7 +30,6 @@ interface UpgradeModalProps {
 
 const TRIGGER_DESC: Record<Trigger, string> = {
   projects:    "You've reached the project limit",
-  sessions:    "You've reached your monthly limit",
   analytics:   'Unlock your full history',
   export:      'CSV export is a Pro feature',
   leaderboard: 'Share your public profile with Pro',
@@ -39,7 +37,7 @@ const TRIGGER_DESC: Record<Trigger, string> = {
 }
 
 const FEATURES: Array<{ title: string; desc: string }> = [
-  { title: 'Unlimited Projects & Sessions',  desc: 'No caps, no limits — track everything' },
+  { title: 'Unlimited Projects',             desc: 'Keep all your projects active' },
   { title: 'Kanban Board',                   desc: 'Visual workflow management for your tasks' },
   { title: 'Full Analytics History',         desc: 'Deep dive into all your past focus sessions' },
   { title: '52-Week Heatmap',                desc: 'See your full year of focus activity at a glance' },

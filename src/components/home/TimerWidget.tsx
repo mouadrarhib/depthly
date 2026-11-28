@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { CheckSquare, FileText, Pause, Play, Square } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { UpgradeModal } from '@/components/billing/UpgradeModal'
 import { TimerNotesPanel } from '@/components/timer/TimerNotesPanel'
 import { TimerProjectSelector } from '@/components/timer/TimerProjectSelector'
 import { TimerTodoPanel } from '@/components/timer/TimerTodoPanel'
@@ -47,11 +46,9 @@ export function TimerWidget({
     setSelectedProject,
     setSelectedTask,
   } = useTimerStore()
-  const { start, pause, resume, saveAndStop, skipBreak, isSaving, isSessionLimitReached } =
-    useSaveSession()
+  const { start, pause, resume, saveAndStop, skipBreak, isSaving } = useSaveSession()
   const toggleLog = useUiStore((state) => state.toggleLog)
   const toggleTodo = useUiStore((state) => state.toggleTodo)
-  const [upgradeOpen, setUpgradeOpen] = useState(false)
   const [showSelector, setShowSelector] = useState(false)
 
   const isFree = mode === 'free'
@@ -69,10 +66,6 @@ export function TimerWidget({
     ((!selectedProjectId && !selectedTaskId) || selectedTaskId === nextTask.task.id)
 
   const handleStart = () => {
-    if (sessionType === 'focus' && isSessionLimitReached) {
-      setUpgradeOpen(true)
-      return
-    }
     if (showPlanTask && nextTask && selectedTaskId !== nextTask.task.id) {
       setSelectedProject(nextTask.task.project_id)
       setSelectedTask(nextTask.task.id)
@@ -259,7 +252,6 @@ export function TimerWidget({
         </ProgressRing>
       </div>
 
-      <UpgradeModal open={upgradeOpen} onClose={() => setUpgradeOpen(false)} trigger="sessions" />
       <TimerNotesPanel />
       <TimerTodoPanel />
     </div>

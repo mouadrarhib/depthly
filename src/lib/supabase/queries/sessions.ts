@@ -161,15 +161,6 @@ export async function updateSessionMetadata(id: string, data: SessionMetadataInp
   return updated as Session
 }
 
-export async function fetchSessionsThisMonth(_userId: string): Promise<number> {
-  const { data, error } = await supabase.rpc('get_monthly_focus_session_count', {
-    p_timezone: browserTimeZone(),
-  })
-
-  if (error) throw toAppError(error)
-  return data ?? 0
-}
-
 export type ExportFilters = {
   startDate?:     string
   endDate?:       string

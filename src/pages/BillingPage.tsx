@@ -116,13 +116,13 @@ export function BillingPage() {
   }
 
   const paidFeatures = [
-    { title: 'Organize & focus', detail: 'Unlimited projects and focus sessions · Kanban board' },
+    { title: 'Organize your work', detail: 'Unlimited projects · Kanban board' },
     { title: 'Review & share', detail: 'Full analytics history · Year heatmap · CSV export' },
     { title: 'Focus together', detail: '10 private groups · Invite-only rankings' },
   ]
   const freeFeatures = [
     { title: 'Organize your work', detail: `Up to ${FREE_LIMITS.maxProjects} active projects` },
-    { title: 'Build your focus', detail: `${FREE_LIMITS.maxSessionsPerMonth} focus sessions per month` },
+    { title: 'Build your focus', detail: 'Unlimited focus sessions' },
     { title: 'Review recent progress', detail: `${FREE_LIMITS.analyticsWindowDays} days of analytics history` },
   ]
   const panel = 'min-w-0 rounded-2xl border-border bg-surface-raised shadow-none'

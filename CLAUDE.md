@@ -97,7 +97,7 @@ ink-muted       #3D3B4E   Placeholders, disabled
 
 ## Free plan limits (enforced at API layer, not DB)
 - Max 3 projects
-- Max 50 sessions/month
+- Unlimited focus sessions
 - Analytics: 7-day window (older data fetched but blurred in UI)
 - CSV export: blocked
 - Leaderboard appearance: blocked

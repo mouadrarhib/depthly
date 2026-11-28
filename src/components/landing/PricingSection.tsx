@@ -34,7 +34,7 @@ interface Tier {
 }
 
 const PRO_FEATURES = [
-  'Unlimited projects & sessions',
+  'Unlimited projects',
   'Full Analytics history + CSV export',
   'Create up to 10 private groups',
   'Up to 100 members per group',
@@ -45,7 +45,8 @@ const TIERS: Tier[] = [
     name: 'Free',
     features: [
       'Trusted timer & stopwatch',
-      'Up to 3 projects and 50 sessions per month',
+      'Unlimited focus sessions',
+      'Up to 3 active projects',
       '7-day Analytics + Share Progress',
       'Join unlimited private groups',
       'Create 1 group with up to 15 members',
@@ -90,7 +91,7 @@ const QUESTIONS = [
   {
     question: 'What happens when I reach a Free limit?',
     answer:
-      'You can keep using your account. Free allows 3 active projects, 50 completed focus sessions per month, and the latest 7 days of Analytics. Upgrade to raise those limits and unlock full history.',
+      'You can keep using your account. Free includes unlimited focus sessions, up to 3 active projects, and 7 days of analytics history. Pro includes unlimited projects and full analytics history.',
   },
   {
     question: 'Who can see my progress?',
