@@ -34,10 +34,10 @@ interface Tier {
 }
 
 const PRO_FEATURES = [
-  'Unlimited projects',
-  'Full Analytics history + CSV export',
-  'Create up to 10 private groups',
-  'Up to 100 members per group',
+  'See your focus trends across the whole semester',
+  'Organize every subject with unlimited projects',
+  'Export your sessions as CSV',
+  'Host up to 10 private groups with up to 100 members each',
 ]
 
 const TIERS: Tier[] = [
@@ -70,8 +70,6 @@ const TIERS: Tier[] = [
     name: 'Lifetime',
     features: [
       'Everything in Pro',
-      'Create up to 10 private groups',
-      'Up to 100 members per group',
       'All future updates included',
       'Founding member badge on your profile',
     ],
