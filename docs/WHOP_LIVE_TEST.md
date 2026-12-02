@@ -32,3 +32,9 @@ In live Whop register `https://wzwabskeqxqrtgvyjede.supabase.co/functions/v1/who
 ## Approval-gated charge
 
 After explicit approval for one plan and amount, set `WHOP_LIVE_TEST_CHECKOUT_ENABLED=true` briefly. From the signed-in test account, use its current Supabase user JWT to POST `{ "planType": "pro_monthly" }` (or the approved offer) to `/functions/v1/whop-live-checkout`; never use service-role credentials in the browser. Confirm the hosted checkout is on `https://whop.com`, compare the charged terms, and complete only the approved payment. Turn the checkout gate off after the test. Read back the event, subscription and profile entitlement. For recurring cancellation, call the same function as that test user with `{ "action": "cancel" }`, then compare Whop and Depthly paid-through dates and renewal flags. Keep webhook processing enabled for that subscription. Public cutover requires separate explicit approval.
+
+## Public cutover and rollback
+
+Keep `WHOP_LIVE_TEST_CHECKOUT_ENABLED=false`. When all three account-linked preview checks pass, deploy `whop-live-checkout` with JWT verification and set `WHOP_LIVE_PUBLIC_CHECKOUT_ENABLED=true`. Build the production frontend with `VITE_WHOP_CHECKOUT_MODE=public`. Verify the live pricing and signed-in Upgrade links without submitting payment. Disable `WHOP_LIVE_PREVIEW_ENABLED` when no further preview checks are needed.
+
+To roll back new purchases, set `WHOP_LIVE_PUBLIC_CHECKOUT_ENABLED=false` and redeploy the provider-aware frontend without `VITE_WHOP_CHECKOUT_MODE=public`. Do not roll back to a frontend that only supports Lemon Squeezy cancellation. Leave `WHOP_LIVE_ENABLED=true`, Whop secrets, and both providers' webhooks in place so existing purchases and subscription management continue to work.
