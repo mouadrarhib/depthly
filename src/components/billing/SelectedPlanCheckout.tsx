@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/Card'
 import { useCreateCheckout } from '@/hooks/useBilling'
 import type { CheckoutIntent } from '@/lib/checkoutIntent'
+import { billingProvider } from '@/lib/billingProvider'
 
 interface SelectedPlanCheckoutProps {
   intent: CheckoutIntent
@@ -17,7 +18,7 @@ export function SelectedPlanCheckout({ intent, onDismiss, disabled }: SelectedPl
       <h2 className="text-lg font-medium text-ink-primary">Continue with {intent.name}</h2>
       <p className="font-data mt-2 text-base text-ink-primary">{intent.price}</p>
       <p className="mt-3 text-sm leading-6 text-ink-primary/80">
-        Your selection is saved. Review the final total and enter payment details on Lemon Squeezy.
+        Your selection is saved. Review the final total and enter payment details on {billingProvider}.
       </p>
       {checkout.error && (
         <p role="alert" className="mt-3 text-sm leading-6 text-ink-primary">

@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PATHS } from '@/routes/paths'
+import { billingProvider, prices, whopPricing } from '@/lib/billingProvider'
 
 import { SectionHeader, sectionPad } from './primitives'
 
@@ -62,8 +63,8 @@ const TIERS: Tier[] = [
     highlighted: true,
     price: (interval) =>
       interval === 'monthly'
-        ? { amount: '$5', note: 'per month' }
-        : { amount: '$39', note: 'per year', sub: '$3.25/mo', savings: 'Save 35%' },
+        ? { amount: prices.monthly, note: 'per month' }
+        : { amount: prices.yearly, note: 'per year', sub: `${prices.equivalent}/mo`, savings: `Save ${prices.savings}` },
     ctaTo: (interval) => `${PATHS.signup}?plan=pro&interval=${interval}`,
   },
   {
@@ -75,7 +76,7 @@ const TIERS: Tier[] = [
     ],
     cta: 'Become a founder',
     founder: true,
-    price: () => ({ amount: '$79', note: 'one-time payment' }),
+    price: () => ({ amount: prices.lifetime, note: 'one-time payment' }),
     ctaTo: () => `${PATHS.signup}?plan=lifetime`,
   },
 ]
@@ -104,7 +105,7 @@ const QUESTIONS = [
   {
     question: 'What happens after I choose a paid plan?',
     answer:
-      'Create an account or sign in, review your selected plan on Billing, then continue to secure checkout with Lemon Squeezy. Payment details are entered there.',
+      `Create an account or sign in, review your selected plan on Billing, then continue to checkout with ${billingProvider}. Payment details are entered there.`,
   },
 ]
 
@@ -131,10 +132,10 @@ function PricingPath({ interval }: { interval: PlanInterval }) {
           {
             x: 280,
             label: 'PRO',
-            amount: interval === 'monthly' ? '$5 / mo' : '$39 / yr',
+            amount: interval === 'monthly' ? `${prices.monthly} / mo` : `${prices.yearly} / yr`,
             active: true,
           },
-          { x: 464, label: 'LIFETIME', amount: '$79 once', active: false },
+          { x: 464, label: 'LIFETIME', amount: `${prices.lifetime} once`, active: false },
         ].map(({ x, label, amount, active }) => (
           <g data-pricing-node key={label}>
             <circle
@@ -240,7 +241,7 @@ function AnswersGraphic() {
 }
 
 export function PricingSection() {
-  const [billingInterval, setBillingInterval] = useState<PlanInterval>('monthly')
+  const [billingInterval, setBillingInterval] = useState<PlanInterval>(whopPricing ? 'annual' : 'monthly')
 
   return (
     <section id="pricing" data-reveal-group className="scroll-mt-16 px-5 md:px-8" style={sectionPad}>

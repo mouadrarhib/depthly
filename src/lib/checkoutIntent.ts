@@ -1,4 +1,5 @@
 import { PATHS } from '@/routes/paths'
+import { prices } from '@/lib/billingProvider'
 
 export type CheckoutPlanType = 'pro_monthly' | 'pro_yearly' | 'lifetime'
 
@@ -12,15 +13,15 @@ export interface CheckoutIntent {
 export function parseCheckoutIntent(params: URLSearchParams): CheckoutIntent | null {
   const plan = params.get('plan')
   if (plan === 'lifetime') {
-    return { planType: 'lifetime', name: 'Lifetime', price: '$79 one-time payment' }
+    return { planType: 'lifetime', name: 'Lifetime', price: `${prices.lifetime} one-time payment` }
   }
   if (plan !== 'pro') return null
   const interval = params.get('interval')
   if (interval === 'annual') {
-    return { planType: 'pro_yearly', name: 'Pro', price: '$39 per year' }
+    return { planType: 'pro_yearly', name: 'Pro', price: `${prices.yearly} per year` }
   }
   if (interval === null || interval === 'monthly') {
-    return { planType: 'pro_monthly', name: 'Pro', price: '$5 per month' }
+    return { planType: 'pro_monthly', name: 'Pro', price: `${prices.monthly} per month` }
   }
   return null
 }

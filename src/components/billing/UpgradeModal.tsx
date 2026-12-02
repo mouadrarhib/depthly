@@ -12,6 +12,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { supabase } from '@/lib/supabase/client'
+import { billingProvider, checkoutFunction, prices, whopPreview } from '@/lib/billingProvider'
 
 type Trigger =
   | 'projects'
@@ -70,13 +71,13 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
     setLoadingPlan(planType)
     try {
       const { data, error: invokeError } = await supabase.functions.invoke<{ url: string }>(
-        'create-checkout',
-        { body: { planType } },
+        checkoutFunction,
+        { body: { planType, ...(whopPreview ? { action: 'preview' } : {}) } },
       )
       if (invokeError || !data?.url) throw invokeError ?? new Error('No checkout URL returned')
       window.location.href = data.url
     } catch (err) {
-      console.error('Failed to start Lemon Squeezy checkout:', err)
+      console.error('Failed to start checkout:', err)
       setError(await extractErrorMessage(err))
       setLoadingPlan(null)
     }
@@ -165,7 +166,7 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
                     Monthly
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-                    <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>$5</span>
+                    <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>{prices.monthly}</span>
                     <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontWeight: 400 }}>/mo</span>
                   </div>
                   <div style={{ fontSize: 11, color: 'var(--color-text-muted)', marginTop: 6 }}>Billed monthly</div>
@@ -216,7 +217,7 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
                       Yearly
                     </div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-                      <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>$39</span>
+                      <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>{prices.yearly}</span>
                       <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontWeight: 400 }}>/year</span>
                     </div>
                     <span
@@ -232,7 +233,7 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
                         lineHeight:   '16px',
                       }}
                     >
-                      Save 35%
+                      Save {prices.savings}
                     </span>
                   </div>
                   <Button
@@ -260,7 +261,7 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
                     Lifetime
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
-                    <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>$79</span>
+                    <span className="font-data" style={{ fontSize: 28, fontWeight: 700, color: 'var(--color-text)', lineHeight: 1 }}>{prices.lifetime}</span>
                     <span style={{ fontSize: 12, color: 'var(--color-text-muted)', fontWeight: 400 }}>once</span>
                   </div>
                   <div style={{
@@ -302,7 +303,7 @@ export function UpgradeModal({ open, onClose, trigger }: UpgradeModalProps) {
           {/* Footer */}
           <div className="flex flex-col items-center text-center mt-4 gap-0">
             <span className="text-[11px] text-ink-muted">
-              Cancel anytime · Secure payment by Lemon Squeezy
+              Cancel anytime · Checkout by {billingProvider}
             </span>
             <button
               onClick={handleClose}

@@ -61,10 +61,8 @@ export function BillingPage() {
     profile?.plan_interval === 'monthly' ? 'Monthly' :
     profile?.plan_interval === 'annual'  ? 'Annual'  : '—'
 
-  // The most recently created row is the current Lemon Squeezy subscription —
-  // cancellation updates this same row in place (see lemonsqueezy-webhook),
-  // it doesn't insert a new one, so this stays correct through the cancel flow.
-  const currentSub = subscriptions?.[0] ?? null
+  const currentSub = subscriptions?.find(sub => sub.stripe_subscription_id === profile?.stripe_subscription_id) ?? null
+  const activeProvider = currentSub?.stripe_subscription_id.startsWith('whop_') ? 'Whop' : 'Lemon Squeezy'
   const isInGracePeriod = !!currentSub?.cancel_at_period_end &&
     new Date(currentSub.current_period_end).getTime() > Date.now()
   const canCancel = !!currentSub && !currentSub.cancel_at_period_end
@@ -80,7 +78,7 @@ export function BillingPage() {
   async function handleConfirmCancel() {
     setCancelResult(null)
     try {
-      const data = await cancelSubscription.mutateAsync()
+      const data = await cancelSubscription.mutateAsync(currentSub?.stripe_subscription_id)
       setCancelResult({ type: 'success', message: data.message })
       setCancelDialogOpen(false)
     } catch (err) {
@@ -201,7 +199,7 @@ export function BillingPage() {
           </div>
         )}
       </Card>
-      <div className="px-1"><h2 className="text-sm font-medium text-text">Looking for a receipt?</h2><p className="mt-2 text-xs leading-relaxed text-text/70">Check your Lemon Squeezy purchase email for payment details and receipts.</p></div>
+      <div className="px-1"><h2 className="text-sm font-medium text-text">Looking for a receipt?</h2><p className="mt-2 text-xs leading-relaxed text-text/70">Check your purchase email from {activeProvider} for payment details and receipts.</p></div>
 
       <UpgradeModal open={upgradeOpen} onClose={() => setUpgradeOpen(false)} />
       <Dialog open={cancelDialogOpen} onOpenChange={open => { if (!cancelSubscription.isPending) setCancelDialogOpen(open) }}>
